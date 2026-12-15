@@ -20,12 +20,18 @@ export const slugSchema = z
   .min(3)
   .toLowerCase();
 
+// Each label starts and ends alphanumeric; labels are split by a literal dot, so matching stays linear (no ReDoS).
+const domainPattern =
+  /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/;
+
 export const customDomainSchema = z
   .string()
+  .max(253, "Domain must be at most 253 characters long.")
   .regex(
-    /^(?!https?:\/\/|www.)([a-zA-Z0-9]+(.[a-zA-Z0-9]+)+.*)$/,
+    /^(?!https?:\/\/|www\.)/,
     "Should not start with http://, https:// or www.",
   )
+  .regex(domainPattern, "Enter a valid domain, e.g. status.example.com.")
   .or(z.enum([""]));
 
 const stringToArray = z.preprocess((val) => {
