@@ -20,11 +20,17 @@ export const slugSchema = z
   .min(3)
   .toLowerCase();
 
+// Labels are split by a literal dot with no nested quantifier, so matching stays linear (no ReDoS).
 export const customDomainSchema = z
   .string()
+  .max(253, "Domain must be at most 253 characters long.")
   .regex(
-    /^(?!https?:\/\/|www.)([a-zA-Z0-9]+(.[a-zA-Z0-9]+)+.*)$/,
+    /^(?!https?:\/\/|www\.)/,
     "Should not start with http://, https:// or www.",
+  )
+  .regex(
+    /^[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/,
+    "Enter a valid domain, e.g. status.example.com.",
   )
   .or(z.enum([""]));
 
