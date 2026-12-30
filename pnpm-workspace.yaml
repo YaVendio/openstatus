@@ -23,6 +23,8 @@ overrides:
   next: "catalog:"
   # No catalog entry: nothing in the repo depends on protobufjs directly.
   protobufjs: 7.6.5
+  # Transitive only, through express.
+  proxy-addr: 2.0.8
   # GHSA-rgw5-rvv9-x895 / GHSA-3jxr-9vmj-r5cp (ReDoS), all three live majors
   # affected. Scoped by major because each has its own patched version, not
   # because the older lines are safe; a blanket 5.x would break minimatch.
@@ -107,7 +109,7 @@ catalog:
   "@scalar/hono-api-reference": 0.8.10
   "@sentry/bun": 10.53.1
   "@sentry/deno": 10.61.0
-  "@sentry/nextjs": 10.53.1
+  "@sentry/nextjs": 10.75.2
   "@slack/web-api": 7.16.0
   "@stripe/stripe-js": 2.4.0
   "@t3-oss/env-core": 0.13.11
@@ -167,7 +169,7 @@ catalog:
   luxon: 3.7.2
   nanoid: 5.1.11
   nanoid-dictionary: 5.0.0
-  next: 16.2.11
+  next: 16.4.6
   next-auth: 5.0.0-beta.32
   next-intl: 4.12.0
   next-mdx-remote: 6.0.0
