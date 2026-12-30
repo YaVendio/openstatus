@@ -41,11 +41,9 @@ const nextConfig: NextConfig = {
   experimental: {
     authInterrupts: true,
   },
+  // Images are plain <img> tags here; nothing goes through the optimizer.
   images: {
-    remotePatterns: [
-      new URL("https://openstatus.dev/**"),
-      new URL("https://**.public.blob.vercel-storage.com/**"),
-    ],
+    unoptimized: true,
   },
   logging: {
     fetches: {
